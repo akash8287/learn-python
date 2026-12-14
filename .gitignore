@@ -1,2 +1,16 @@
-env/
-this is yatish branch
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+db.sqlite3
+db.sqlite3-journal
+
+media/
+staticfiles/
+.vscode/
+.idea/
