@@ -20,6 +20,8 @@ from todo import views
 
 urlpatterns = [
     path('admintest/', admin.site.urls),
+    path('todos_v3/<int:pk>/', views.TodoListViewV2.as_view()),
     path('todos/', views.todo_list),
+    path('todos/new/', views.create_todo),
     path('todos_v2/', views.TodoView.as_view())
 ]

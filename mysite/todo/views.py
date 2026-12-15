@@ -1,25 +1,38 @@
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views import View
-from django.http import request
+# from django.http import request
 from django.views.decorators.csrf import csrf_exempt
+from rest_framework import request
 from django.utils.decorators import method_decorator
+from .serializers import TodoSerializer
 from .models import Todo
+from rest_framework.generics import ListAPIView, CreateAPIView, ListCreateAPIView, UpdateAPIView, DestroyAPIView, RetrieveUpdateDestroyAPIView
 import json
+
+@method_decorator(csrf_exempt, name="dispatch")
+class TodoListViewV2(RetrieveUpdateDestroyAPIView):
+    model = Todo
+    serializer_class = TodoSerializer
+    queryset = Todo.objects.filter(name__icontains='a')
+
+
+
 
 # Create your views here.
 def todo_list(request):
     todos = Todo.objects.all() # return type is QuerySet
-    print(todos)
-    response = []
-    for todo in todos:
-        response.append(
-            {
-                'name': todo.name,
-                'text': todo.text,
-            }
-        )
+    response = TodoSerializer(todos, many=True).data
     return JsonResponse(response, json_dumps_params={'indent': 4}, safe=False)
+
+@csrf_exempt
+def create_todo(request):
+    data = json.loads(request.body)
+    serializer = TodoSerializer(data=data)
+    if serializer.is_valid():
+        serializer.save()
+        return JsonResponse(serializer.data)
+    return JsonResponse(serializer.errors)
 
 
 def operation(request):
