@@ -1,9 +1,9 @@
-# Virtual environment
 venv/
-.venv/
-env/
-
-# Secrets and settings
+__pycache__/
+*.py[cod]
+db.sqlite3
 .env
-*.env
-local_settings.py
+.vscode/
+
+*.sqlite3
+db.sqlite3
