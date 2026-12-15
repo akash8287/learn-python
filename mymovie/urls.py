@@ -18,13 +18,26 @@ from django.contrib import admin
 from django.urls import path
 from movie import views
 
+# urlpatterns = [
+#     path('admintest/', admin.site.urls),
+#     path('movie_view/',views.MovieView),
+#     ]
+
+# urlpatterns = [
+#     path('admintest/', admin.site.urls),
+#     path('movie/', views.all_info)]
+#     path('movie_get/<int:id>/', views.get_info),
+#     path('movie_create/', views.create),
+#     path('movie_update/<int:id>/', views.update),
+#     path('movie_delete/<int:id>/',views.delete),
+# ]
+
+
+from movie.views import MovieView
+
 urlpatterns = [
-    path('admintest/', admin.site.urls),
-    path('movie/', views.all_info),
-    path('movie_get/<int:id>/', views.get_info),
-    path('movie_create/', views.create),
-    path('movie_update/<int:id>/', views.update),
-    path('movie_delete/<int:id>/',views.delete),
+    path('admin/', admin.site.urls),
 
+    path('movies/', MovieView.as_view()),
+    path('movies/<int:id>/', MovieView.as_view()),
 ]
-
