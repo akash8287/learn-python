@@ -21,4 +21,5 @@ from todo import views
 urlpatterns = [
     path('admintest/', admin.site.urls),
     path('todos/', views.todo_list),
+    path('todos_v2/', views.TodoView.as_view())
 ]
