@@ -1,0 +1,9 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets and settings
+.env
+*.env
+local_settings.py
