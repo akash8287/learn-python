@@ -1,9 +1,22 @@
 
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment
 .env
+
+# Django databases
 db.sqlite3
 *.sqlite3
+
+# IDE
 .vscode/
+
+# OS
+.DS_Store
+Thumbs.db
