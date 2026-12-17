@@ -1,0 +1,22 @@
+# Core
+Django==6.1.4
+djangorestframework
+
+# Settings and secrets
+python-dotenv
+
+# Auth (token login is built into DRF; this adds JWT with expiring tokens)
+djangorestframework-simplejwt
+
+# API extras
+django-cors-headers        # lets a frontend on another origin call your API
+django-filter              # ?name=Asha style filtering in DRF views
+drf-spectacular            # automatic API docs (Swagger UI)
+
+# Files and images
+Pillow                     # needed for ImageField
+
+# Production
+gunicorn                   # production web server (for Docker/Linux)
+whitenoise                 # serves static files from Django
+psycopg2-binary            # PostgreSQL driver
