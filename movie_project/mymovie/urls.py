@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from movie import views
 
+    
 # urlpatterns = [
 #     path('admintest/', admin.site.urls),
 #     path('movie_view/',views.MovieView),
@@ -33,11 +34,19 @@ from movie import views
 # ]
 
 
-from movie.views import MovieView
+from movie.views import MovieView, MovieListView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('movies/', MovieView.as_view()),
     path('movies/<int:id>/', MovieView.as_view()),
+    # path("api-auth/", include("rest_framework.urls")),
+    # path('movies_s/', views.MovieListView.as_view()),
+    # path('movies_s/<int:pk>/', views.MovieListView.as_view()),
+    path('movies_s/', views.MovieListView.as_view({'get': 'list','post': 'create'})),
+    path('movies_s/<int:pk>/', views.MovieListView.as_view({'get': 'retrieve','put': 'update','delete': 'destroy'})),
+
 ]
+#    path('todos_v2/', views.TodoView.as_view())
+#    path('todos_v3/<int:pk>/', views.TodoListViewV2.as_view()),

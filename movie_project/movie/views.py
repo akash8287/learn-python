@@ -1,19 +1,34 @@
 from django.shortcuts import render
 from django.http import JsonResponse
-from django.http import request
 from .models import Movie
 import json
 from django.views.decorators.csrf import csrf_exempt
 
 from django.views import View
 from django.utils.decorators import method_decorator
+from .serializers import MovieSerializer
+from rest_framework import viewsets, serializers
+from rest_framework.generics import ListAPIView, CreateAPIView, ListCreateAPIView, UpdateAPIView, DestroyAPIView, RetrieveUpdateDestroyAPIView
 
+@method_decorator(csrf_exempt, name="dispatch")
+class MovieListView(viewsets.ModelViewSet):
+    model = Movie
+    serializer_class = MovieSerializer
+    queryset = Movie.objects.all()
+    # queryset = Movie.objects.filter(name__icontains='a')
+    
+
+    # Create your views here.
+    def Movie_list(request):
+        movie = Movie.objects.all() # return type is QuerySet
+        response = MovieSerializer(movie, many=True).data
+        return JsonResponse(response, json_dumps_params={'indent': 4}, safe=False)
 
 @method_decorator(csrf_exempt, name='dispatch')
 class MovieView(View):
 
     def get(self,request,id=None):
-        id = request.query_params.get('id', None)
+        movie_id = id or request.GET.get('id')
         try:
             if id is not None:
                 movie = Movie.objects.get(id=id)
