@@ -31,3 +31,5 @@ staticfiles/
 
 # OS files
 .DS_Store
+flask_project/
+fastapi_project/

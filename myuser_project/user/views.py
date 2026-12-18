@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
-
+from rest_framework.response import Response
 
 class LoginAPIView():
 
@@ -25,7 +25,7 @@ class LogoutAPIView(APIView):
         refresh_token = request.data['refresh']
         token = RefreshToken(refresh_token)
         token.blacklist()
-        return response("logout succesfully")
+        return Response("logout succesfully")
 
         
     
