@@ -77,3 +77,9 @@ class TodoView(View): # get, post, put, patch, delete
 
     def delete(self, request):
         return JsonResponse({'message': 'DELETE request received'}, status=200)
+
+class AuthenticationView(View):
+
+    def login(self, request):
+        
+        return JsonResponse({'message': 'LOGIN request received'}, status=200)
