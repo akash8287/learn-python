@@ -1,14 +1,26 @@
-django
-asgiref
+
+# Core
+Django==6.1.4
 djangorestframework
+
+# Authentication
 djoser
-pytz
-sqlparse
-python-dotenv
 djangorestframework-simplejwt
-django-cors-headers        
-django-filter              
-drf-spectacular            
-Pillow                  
-gunicorn                
-whitenoise              
+
+# Settings and secrets
+python-dotenv
+
+# API extras
+django-cors-headers
+django-filter
+drf-spectacular
+
+# Database
+psycopg2-binary
+
+# Files and images
+Pillow
+
+# Production
+gunicorn
+whitenoise
