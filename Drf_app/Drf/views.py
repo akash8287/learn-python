@@ -24,37 +24,7 @@ class Booklistview(viewsets.ModelViewSet):
         response = BookSerialize(book, many = True).data
         return JsonResponse(response, json_dumps_params={'indent':4}, safe=False)
 
-class Bookview(View):
-     def get(self,request,id=None):
-        book_id = id or request.GET.get('id')
-        try:
-            if id is not None:
-                book = book.objects.get(id = id)
-                response = {
-                    "id": Book.id,
-                    "title": Book.title,
-                    "author": Book.author,
-                    "description": Book.description,
-                    "price": Book.price,
-                }
-                return JsonResponse(response, safe=False)
-            else:
-                book = Book.objects.all()
-                print(book)
-                # response[]
-                for i in book:
-                    response.append({
-                    "id": Book.id,
-                    "title": Book.title,
-                    "author": Book.author,
-                    "description": Book.description,
-                    "price": Book.price,
-                    })
-                return JsonResponse(response, safe=False)
-        except Exception as e:
-            return JsonResponse({'error':'Error'})
-
-
+    
 class loginAPI():
     def post(self,request):
         data = json.loads(request.body)

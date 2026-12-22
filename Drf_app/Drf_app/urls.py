@@ -16,12 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from Drf.views import loginAPI,logoutAPI
-
+from Drf.views import loginAPI,logoutAPI,Booklistview
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('Drf/', include('Drf.urls'))
-
+    path('Drf/', include('Drf.urls')),
+    path('book/', Booklistview.as_view({'get':'list','post':'create'})),
+    path('book/<int:pk>',Booklistview.as_view({'get': 'retrieve','put': 'update','delete': 'destroy'}))
 ]
 #     path('about/', Myview.as_view()),
