@@ -1,0 +1,26 @@
+
+# Core
+Django==6.1.4
+djangorestframework
+
+# Authentication
+djoser
+djangorestframework-simplejwt
+
+# Settings and secrets
+python-dotenv
+
+# API extras
+django-cors-headers
+django-filter
+drf-spectacular
+
+# Database
+psycopg2-binary
+
+# Files and images
+Pillow
+
+# Production
+gunicorn
+whitenoise
