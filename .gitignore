@@ -1,35 +1,21 @@
-# Python virtual environments
+# Virtual environment
 venv/
 .venv/
-**/venv/
-**/.venv/
 
 # Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
 
-# Environment variables and secrets
+# Environment variables
 .env
-.env.*
-!.env.example
 
-# Database files
+# SQLite database
 *.sqlite3
-*.sqlite3-journal
+*.db
 
-# Django generated files
-media/
-staticfiles/
-
-# IDE and editor
+# IDE
 .vscode/
 .idea/
 
 # Logs
 *.log
-
-# OS files
-.DS_Store
-flask_project/
-fastapi_project/
