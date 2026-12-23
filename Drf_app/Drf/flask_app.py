@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, session, request
 from flask_sqlalchemy import SQLAlchemy
-
+from celery_app import celery, log_information
+from celery.result import AsyncResult
 
 app = Flask(__name__)
 # DATABASE_URL = "sqlite:////home/yatish/learning/learn-python/Drf_app/db.sqlite3"
@@ -66,5 +67,21 @@ def delete_book(book_id):
     return jsonify({"message": "Book deleted successfully"})
 
 
+@app.route("/notify/", methods=["POST"])
+def user_info():
+
+    data = request.get_json()
+    msg = data["msg"]
+
+    task = log_information.delay(msg)
+
+    return jsonify({
+        "message": "Task submitted successfully",
+        "task_id": task.id,
+        "status": "PENDING"
+    }), 202
+
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+
