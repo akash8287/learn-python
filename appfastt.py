@@ -1,7 +1,10 @@
-
-from fastapi import FastAPI, HTTPException
+from celery_app import celery
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 import sqlite3
+from celery.result import AsyncResult
+from celery_app import log_information
+
 
 app = FastAPI()
 
@@ -137,4 +140,17 @@ def delete_student(student_id: int):
 
     return {
         "message": "Student deleted successfully"
+    }
+
+@app.post("/notify/")
+async def user_inform(request: Request):
+
+    data = await request.json()
+    msg = data["msg"]
+
+    task = log_information.delay(msg)
+
+    return {
+        "message": "Information sent successfully",
+        "task_id": task.id
     }
